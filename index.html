@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b58">
+  <meta name="description" content="A modern Ministry of Transport: safer journeys, better connections, and transparent investment in public transport.">
+  <title>Ministry of Transport | Moving our nation forward</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #073b58;
+      --blue: #075985;
+      --blue-bright: #0b77a7;
+      --green: #13865b;
+      --green-bright: #21a875;
+      --ink: #153247;
+      --muted: #5d7180;
+      --paper: #f5f9f8;
+      --line: #dce8e7;
+      --white: #fff;
+      --shadow: 0 18px 50px rgb(6 50 72 / 10%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; border-radius: .5rem; padding: .7rem 1rem; background: white; color: var(--navy); }
+    .skip-link:focus { top: 1rem; }
+    .topline { background: #052f47; color: #e6f4f3; font-size: .78rem; }
+    .topline-inner, .nav-inner, .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topline-inner { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; }
+    .topline a { text-decoration: none; }
+    header { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 95%); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--navy); font-weight: 750; line-height: 1.15; }
+    .brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: white; background: linear-gradient(145deg, var(--blue), var(--green)); }
+    .brand small { display: block; margin-top: .25rem; color: var(--muted); font-size: .67rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 1.6rem; }
+    nav a { text-decoration: none; color: #375568; font-size: .9rem; font-weight: 650; }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 0; border-radius: 999px; padding: .75rem 1.15rem; background: var(--green); color: white; text-decoration: none; font-weight: 700; cursor: pointer; transition: .2s ease; }
+    .nav-cta:hover, .button:hover { background: #0d704b; transform: translateY(-1px); }
+    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: white; color: var(--navy); cursor: pointer; }
+    .hero { position: relative; overflow: hidden; color: white; background: linear-gradient(118deg, #063b58 0%, #075d76 55%, #11845e 100%); }
+    .hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgb(255 255 255 / 15%); border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 560px; height: 560px; right: -145px; top: -250px; }
+    .hero::after { width: 390px; height: 390px; right: -60px; top: -160px; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 3rem; padding: 78px 0 88px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: #a9f1ce; font-size: .77rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: #65d8a2; }
+    h1 { max-width: 690px; margin: 1rem 0; font-size: clamp(2.6rem, 6vw, 4.7rem); line-height: 1.04; letter-spacing: -.055em; }
+    .hero p { max-width: 550px; color: #d6e8ee; font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+    .button-light { color: var(--navy); background: white; }
+    .button-light:hover { background: #e9f6f1; }
+    .button-outline { border: 1px solid rgb(255 255 255 / 55%); background: transparent; }
+    .button-outline:hover { background: rgb(255 255 255 / 12%); }
+    .visual { min-height: 330px; display: grid; place-items: center; }
+    .route-card { position: relative; width: min(100%, 410px); min-height: 290px; padding: 1.5rem; border: 1px solid rgb(255 255 255 / 25%); border-radius: 25px; background: linear-gradient(140deg, rgb(255 255 255 / 17%), rgb(255 255 255 / 6%)); box-shadow: 0 24px 70px rgb(0 24 38 / 20%); backdrop-filter: blur(10px); transform: rotate(2deg); }
+    .route-card::before { content: ""; position: absolute; inset: 54px 35px 46px; border: 3px dashed #95e8be; border-left-color: transparent; border-bottom-color: transparent; border-radius: 44% 60% 30% 55%; transform: rotate(-19deg); opacity: .9; }
+    .route-label { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; font-weight: 700; }
+    .route-label span:last-child { color: #b9f3d4; }
+    .route-stop { position: absolute; display: flex; align-items: center; gap: .6rem; font-size: .78rem; font-weight: 650; }
+    .route-stop::before { content: ""; width: 13px; height: 13px; border: 3px solid white; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 0 5px rgb(255 255 255 / 14%); }
+    .stop-a { left: 28px; bottom: 65px; }
+    .stop-b { right: 32px; top: 115px; }
+    .route-stat { position: absolute; right: 20px; bottom: 18px; padding: .65rem .85rem; border-radius: 12px; color: var(--navy); background: white; font-size: .76rem; font-weight: 750; box-shadow: var(--shadow); }
+    .route-stat strong { display: block; color: var(--green); font-size: 1.1rem; }
+    .ticker { background: white; border-bottom: 1px solid var(--line); }
+    .ticker-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.1rem 0; }
+    .ticker-item { display: flex; align-items: center; gap: .8rem; padding: .2rem 1rem; border-right: 1px solid var(--line); }
+    .ticker-item:last-child { border: 0; }
+    .ticker-icon { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; color: var(--green); background: #e7f6ef; font-weight: 800; }
+    .ticker-item strong { display: block; font-size: .9rem; }
+    .ticker-item span { color: var(--muted); font-size: .78rem; }
+    section.content { padding: 78px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+    .section-head h2 { margin: .35rem 0 0; color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.04em; }
+    .section-head p { max-width: 510px; margin: 0; color: var(--muted); }
+    .kicker { color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .service-card { padding: 1.45rem; border: 1px solid var(--line); border-radius: 17px; background: white; transition: .2s ease; }
+    .service-card:hover { border-color: #a8d8c3; box-shadow: var(--shadow); transform: translateY(-3px); }
+    .service-icon { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 13px; color: var(--blue); background: #eaf4f9; font-size: 1.2rem; }
+    .service-card h3 { margin: 1rem 0 .4rem; color: var(--navy); font-size: 1.05rem; }
+    .service-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .revenue { color: white; background: linear-gradient(118deg, #063b58, #075d76 62%, #0e7759); }
+    .revenue .section-head h2 { color: white; }
+    .revenue .section-head p { color: #d1e5e7; }
+    .revenue .kicker { color: #9ce7bd; }
+    .revenue-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .revenue-card { display: flex; gap: 1rem; padding: 1.25rem; border: 1px solid rgb(255 255 255 / 16%); border-radius: 16px; background: rgb(255 255 255 / 8%); }
+    .revenue-card .service-icon { flex: 0 0 45px; color: #b4f0ce; background: rgb(255 255 255 / 12%); }
+    .revenue-card h3 { margin: .1rem 0 .35rem; font-size: 1rem; }
+    .revenue-card p { margin: 0; color: #d3e5e8; font-size: .87rem; }
+    .notice { margin-top: 1.25rem; padding: 1rem 1.15rem; border-left: 3px solid #73d7a4; border-radius: 0 10px 10px 0; background: rgb(255 255 255 / 8%); color: #e4f1f2; font-size: .86rem; }
+    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: step; }
+    .step { position: relative; padding: 1.5rem; border-radius: 17px; background: white; border: 1px solid var(--line); counter-increment: step; }
+    .step::before { content: "0" counter(step); color: var(--green); font-size: .78rem; font-weight: 850; letter-spacing: .08em; }
+    .step h3 { margin: .7rem 0 .35rem; color: var(--navy); }
+    .step p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .cta-band { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 2rem; padding: 1.7rem 2rem; border-radius: 18px; background: linear-gradient(100deg, #e8f5ef, #eaf4f8); }
+    .cta-band h3 { margin: 0; color: var(--navy); }
+    .cta-band p { margin: .2rem 0 0; color: var(--muted); font-size: .9rem; }
+    footer { color: #d5e5e9; background: #052f47; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 0; font-size: .82rem; }
+    footer a { color: white; text-decoration: none; }
+    .back-top { padding: .55rem .8rem; border: 1px solid rgb(255 255 255 / 25%); border-radius: 999px; }
+    @media (max-width: 760px) {
+      .topline-inner { justify-content: center; }
+      .topline-inner span:last-child { display: none; }
+      .menu-toggle { display: block; }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 20px 1rem; border-bottom: 1px solid var(--line); background: white; box-shadow: 0 18px 25px rgb(0 30 45 / 8%); }
+      nav.open { display: flex; }
+      nav a { padding: .8rem .25rem; }
+      nav .nav-cta { margin-top: .4rem; padding: .7rem 1rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 1rem; padding: 58px 0 44px; }
+      .visual { min-height: 260px; }
+      .route-card { min-height: 250px; }
+      .ticker-inner { grid-template-columns: 1fr; gap: .5rem; padding: .8rem 0; }
+      .ticker-item { border-right: 0; padding: .3rem 0; }
+      section.content { padding: 58px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: .8rem; }
+      .service-grid, .process { grid-template-columns: 1fr; }
+      .revenue-grid { grid-template-columns: 1fr; }
+      .cta-band { align-items: flex-start; flex-direction: column; padding: 1.35rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline"><div class="topline-inner"><span>Official portal · Ministry of Transport</span><span>Serving people. Connecting places.</span></div></div>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Ministry of Transport home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Ministry of Transport<small>Moving our nation forward</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#opportunities">Revenue opportunities</a>
+        <a href="#partners">Partner with us</a>
+        <a class="nav-cta" href="#opportunities">Explore opportunities <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <span class="eyebrow">Better journeys start here</span>
+          <h1>Moving people. Connecting opportunity.</h1>
+          <p>We plan and improve the transport systems that help communities thrive, businesses grow, and people get where they need to go safely.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#services">Explore our services <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#opportunities">See how transport creates value</a>
+          </div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="route-card">
+            <div class="route-label"><span>Connected communities</span><span>● LIVE NETWORK</span></div>
+            <span class="route-stop stop-a">Harbour District</span>
+            <span class="route-stop stop-b">Central Exchange</span>
+            <div class="route-stat"><strong>One network</strong>More ways to move</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="ticker" aria-label="Our priorities">
+      <div class="wrap ticker-inner">
+        <div class="ticker-item"><span class="ticker-icon" aria-hidden="true">✓</span><div><strong>Safety first</strong><span>Protecting every road user</span></div></div>
+        <div class="ticker-item"><span class="ticker-icon" aria-hidden="true">↗</span><div><strong>Reliable connections</strong><span>Making journeys work better</span></div></div>
+        <div class="ticker-item"><span class="ticker-icon" aria-hidden="true">♧</span><div><strong>Shared prosperity</strong><span>Growing opportunity for all</span></div></div>
+      </div>
+    </div>
+    <section class="content" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="kicker">What we do</span><h2>Transport that works for everyone.</h2></div>
+          <p>From the daily commute to moving goods across the country, we help make transport safer, more accessible, and more dependable.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-icon" aria-hidden="true">⌁</span><h3>Roads & infrastructure</h3><p>Plan, maintain, and improve the routes that connect homes, services, and businesses.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">◉</span><h3>Public transport</h3><p>Support safe, convenient buses and other public transport options for daily travel.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">⇄</span><h3>Freight & logistics</h3><p>Help goods move efficiently with dependable corridors and coordinated planning.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">♧</span><h3>Road safety</h3><p>Improve safer street design, vehicle standards, and public awareness.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">▣</span><h3>Permits & licensing</h3><p>Make transport approvals easier to understand, access, and complete.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">◎</span><h3>Accessible journeys</h3><p>Build a system that works for people of different ages and abilities.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="content revenue" id="opportunities">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="kicker">Sustainable funding</span><h2>How transport can create public value.</h2></div>
+          <p>Well-managed transport can support jobs and services while bringing in revenue to maintain and improve the network.</p>
+        </div>
+        <div class="revenue-grid">
+          <article class="revenue-card"><span class="service-icon" aria-hidden="true">▤</span><div><h3>Clear permits & service fees</h3><p>Collect fair, published fees for operator permits, vehicle inspections, and licensing services. Keep the process simple and receipts traceable.</p></div></article>
+          <article class="revenue-card"><span class="service-icon" aria-hidden="true">P</span><div><h3>Parking & terminals</h3><p>Manage public parking, bus terminals, and stations well, with accessible facilities and transparent use of proceeds.</p></div></article>
+          <article class="revenue-card"><span class="service-icon" aria-hidden="true">↗</span><div><h3>Concessions & partnerships</h3><p>Invite qualified private partners to build or operate suitable services under open competition and clear public-interest contracts.</p></div></article>
+          <article class="revenue-card"><span class="service-icon" aria-hidden="true">▧</span><div><h3>Advertising & public assets</h3><p>License carefully placed advertising or commercial use of transport property through published rates and fair tenders.</p></div></article>
+        </div>
+        <p class="notice"><strong>Public trust comes first.</strong> Fees, contracts, and concessions should follow local law, be publicly explained, and be audited. Revenue should support safe, reliable transport and the communities it serves.</p>
+      </div>
+    </section>
+    <section class="content" id="partners">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="kicker">Work with us</span><h2>Turn good ideas into better journeys.</h2></div>
+          <p>We welcome responsible collaboration that improves mobility, expands access, and delivers lasting value to the public.</p>
+        </div>
+        <div class="process">
+          <article class="step"><h3>Find a need</h3><p>Identify a transport challenge or service gap where a practical solution can help people.</p></article>
+          <article class="step"><h3>Review the opportunity</h3><p>Check published notices, eligibility, and procurement requirements before preparing a proposal.</p></article>
+          <article class="step"><h3>Deliver with accountability</h3><p>Agree on measurable service standards, open reporting, and clear responsibilities.</p></article>
+        </div>
+        <div class="cta-band"><div><h3>Interested in a transport partnership?</h3><p>Contact the ministry’s partnerships and procurement team for current notices and guidance.</p></div><a class="button" href="mailto:partnerships@transport.gov">Contact the team <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">↗</span><span>Ministry of Transport<small>Moving our nation forward</small></span></a><span>© 2026 Ministry of Transport · Public service, public value</span><a class="back-top" href="#home">Back to top ↑</a></div></footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#site-nav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      nav.classList.toggle('open', !isOpen);
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
